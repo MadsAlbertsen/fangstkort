@@ -1,14 +1,17 @@
-name: Pilot – hent to sider
-on: workflow_dispatch
+name: Pilot – hent fra Fangstjournalen
+on:
+  workflow_dispatch:
+    inputs:
+      pages: { description: 'Antal sider (300 = alle)', default: '2' }
 jobs:
   pilot:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - run: npm install --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
-      - run: /usr/bin/time -v node tools/scrape.mjs --mode=full --max-pages=2 --out=pilot.json
+      - run: /usr/bin/time -v node tools/scrape.mjs --mode=full --max-pages=${{ inputs.pages }} --out=pilot.json
       - uses: actions/upload-artifact@v4
         with: { name: pilot, path: pilot.json, retention-days: 3 }
