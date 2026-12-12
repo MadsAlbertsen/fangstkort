@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fangstkort Danmark</title>
-<meta name="claude:search" content="Lystfiskerside for Danmark med faner for hvad der bider nu, et kort over offentligt delte fangster, rekorder pr. art, seneste fangster, fredningstider og en personlig logbog. Man vælger område, art, måned og år og ser vejr, sol og måne. Mørkeblå havfarver med lyse kort, ligesom en fiskeapp eller fangstdagbog.">
+<meta name="claude:search" content="Lystfiskerside for Danmark med faner for hvad der bider nu, et kort over offentligt delte fangster, rekorder pr. art, seneste fangster og fredningstider. Man vælger område, art, måned og år og ser vejr, sol og måne. Mørkeblå havfarver med lyse kort, ligesom en fiskeapp eller fangstdagbog.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -29,7 +29,7 @@ h1,h2{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;margin:0}
 .nav a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 [data-view][hidden]{display:none!important}
 </style>
-<div class="nav"><div class="wrap"><b>Fangstkort Danmark</b><nav aria-label="Sider"><a href="#nu" data-v="nu">Nu</a><a href="#kort" data-v="kort">Kort</a><a href="#rekorder" data-v="rekorder">Rekorder</a><a href="#seneste" data-v="seneste">Seneste</a><a href="#regler" data-v="regler">Regler</a><a href="#logbog" data-v="logbog">Logbog</a></nav></div></div>
+<div class="nav"><div class="wrap"><b>Fangstkort Danmark</b><nav aria-label="Sider"><a href="#nu" data-v="nu">Nu</a><a href="#kort" data-v="kort">Kort</a><a href="#rekorder" data-v="rekorder">Rekorder</a><a href="#seneste" data-v="seneste">Seneste</a><a href="#regler" data-v="regler">Regler</a><a href="https://fangstjournalen.dtu.dk/" target="_blank" rel="noopener" title="Indberet dine fangster i DTU Aquas Fangstjournalen">Indberet fangst ↗</a></nav></div></div>
 <style>
 .top{background:var(--sea);color:#f2f7f5;padding:22px 0 0}
 .top h1{font-size:clamp(26px,4.4vw,44px);max-width:22ch}
@@ -271,26 +271,6 @@ h1,h2{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;margin:0}
 .crow .note{grid-column:1/-1;font-size:13px;color:var(--mute);margin-top:-4px}
 .badge{display:inline-block;font:600 12px Inter,sans-serif;background:var(--acc);color:#1a0d0a;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px}
 .rg2 .src{font-size:13px;color:var(--mute);margin-top:14px}.rg2 .src a{color:inherit}
-.lb{padding-top:26px;padding-bottom:34px}
-.lb h2{font-size:clamp(24px,3.2vw,34px);margin-bottom:6px}
-.lb .lead{color:var(--mute);margin:0 0 14px;max-width:72ch}
-.lbg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px;align-items:start}
-@media(max-width:820px){.lbg{grid-template-columns:minmax(0,1fr)}}
-.lb form{border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:10px}
-.lb label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
-.lb input,.lb select,.lb textarea{font:16px Inter,sans-serif;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px}
-.lb textarea{min-height:70px;resize:vertical}
-.lb .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-.lb .chk{display:flex;gap:8px;align-items:center;color:var(--ink);font-size:15px}.lb .chk input{min-height:0;width:20px;height:20px}
-.btn{font:600 15px Inter,sans-serif;min-height:44px;border-radius:999px;border:0;background:var(--sea);color:#f2f7f5;padding:0 18px;cursor:pointer}
-.btn.alt{background:transparent;border:1px solid var(--line);color:var(--ink)}
-.btn:focus-visible,.lb input:focus-visible,.lb select:focus-visible,.lb textarea:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
-.lsum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
-.lsum div{border:1px solid var(--line);border-radius:12px;padding:10px 12px}.lsum b{display:block;font:700 26px "Inter Tight",sans-serif}.lsum span{font-size:13px;color:var(--mute)}
-.lent{border-top:1px solid var(--line);padding:10px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}
-.lent b{font-weight:600}.lent small{color:var(--mute);font-size:13px}.lent p{grid-column:1/-1;margin:0;font-size:14px}
-.lent button{background:none;border:0;color:var(--mute);font-size:14px;cursor:pointer;min-height:44px;padding:0 6px}
-.lstore{font-size:13px;color:var(--mute);margin-top:10px}
 </style>
 <div data-view="regler" hidden>
 <section class="wrap rg2"><h2>Fredningstider og mindstemål</h2>
@@ -299,23 +279,6 @@ h1,h2{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;margin:0}
 <div class="cal" id="cal"></div>
 <p class="src">Kilde: <a href="https://mst.dk/borger/lyst-og-fritidsfiskeri/mindstemaal-og-fredningstider">Miljøstyrelsen: Mindstemål og fredningstider</a> og bekendtgørelse nr. 1198 af 7. juni 2021 om ferskvand. Reglerne er forenklede. Der findes lokale undtagelser og særregler i mange vandløb og foreningsvande, så tjek altid de gældende regler, før du tager af sted.</p>
 </section></div>
-<div data-view="logbog" hidden>
-<section class="wrap lb"><h2>Min logbog</h2>
-<p class="lead">Skriv dine egne ture og fangster ned. De gemmes kun til dig og vises ikke for andre.</p>
-<div class="lbg">
-<form id="lf" autocomplete="off">
-<div class="two"><label>Dato<input type="date" id="ld" required></label><label>Art<input id="la" list="artl" required placeholder="Fx havørred"></label></div>
-<datalist id="artl"></datalist>
-<div class="two"><label>Længde (cm)<input type="number" id="ll" min="0" step="0.5" inputmode="decimal"></label><label>Vægt (kg)<input type="number" id="lw" min="0" step="0.01" inputmode="decimal"></label></div>
-<label>Sted<input id="ls" placeholder="Fx Knebel Vig"></label>
-<label>Agn eller flue<input id="lg" placeholder="Fx kobberbasse"></label>
-<label>Noter<textarea id="ln" placeholder="Vejr, vind, vandstand, tidspunkt …"></textarea></label>
-<label class="chk"><input type="checkbox" id="lr"> Genudsat</label>
-<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="submit">Gem fangst</button><button class="btn alt" type="button" id="lcopy">Kopiér logbogen</button></div>
-<p class="lstore" id="lst"></p>
-</form>
-<div><div class="lsum" id="lsum"></div><div id="llist"></div></div>
-</div></section></div>
 
 <style>
 .figs{padding-top:26px;padding-bottom:8px}
@@ -327,6 +290,34 @@ h1,h2{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;margin:0}
 </style>
 
 
+<style>
+.fbx{border-top:1px solid var(--line);margin-top:8px;padding-top:26px;padding-bottom:34px}
+.fbx h2{font-size:clamp(22px,3vw,30px);margin-bottom:6px}
+.fbx .lead{color:var(--mute);margin:0 0 12px;max-width:72ch}
+.fbx form{display:grid;gap:10px;max-width:720px}
+.fbx textarea{font:16px/1.5 Inter,sans-serif;min-height:110px;resize:vertical;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 12px}
+.fbx .row2{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.fbx button{font:600 15px Inter,sans-serif;min-height:44px;border-radius:999px;border:0;background:var(--sea);color:#f2f7f5;padding:0 20px;cursor:pointer}
+.fbx button:disabled{opacity:.5;cursor:default}
+.fbx .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.fbx small{color:var(--mute);font-size:13px}.fbx small a{color:inherit}
+.fbx textarea:focus-visible,.fbx button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+</style>
+<section class="wrap fbx" aria-labelledby="fbh"><h2 id="fbh">Forslag til siden</h2>
+<p class="lead">Mangler du noget, eller er der noget, der kan gøres bedre? Skriv det her. Vi samler forslagene og bygger de gode ind.</p>
+<form id="fbf"><label class="sr" for="fbt">Dit forslag</label>
+<textarea id="fbt" maxlength="2000" placeholder="Fx: Vis vandtemperatur på Nu-fanen …"></textarea>
+<div class="row2"><button type="submit" id="fbb" disabled>Send forslag</button>
+<small>Åbner GitHub, hvor du sender forslaget. Det kræver en gratis GitHub-konto, og forslaget bliver offentligt. <a href="https://github.com/MadsAlbertsen/fangstkort/issues?q=label%3Aforslag" target="_blank" rel="noopener">Se andres forslag</a></small></div>
+</form></section>
+<script>
+{const t=document.getElementById('fbt'),b=document.getElementById('fbb');
+t.oninput=()=>{b.disabled=!t.value.trim()};
+document.getElementById('fbf').onsubmit=ev=>{ev.preventDefault();const v=t.value.trim();if(!v)return;
+  const fane=(location.hash||'#nu').slice(1);
+  const u='https://github.com/MadsAlbertsen/fangstkort/issues/new?'+new URLSearchParams({template:'forslag.yml',title:'Forslag: '+v.replace(/\s+/g,' ').slice(0,60),forslag:v,fane});
+  window.open(u,'_blank','noopener')}}
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script>
 {
@@ -450,6 +441,8 @@ fetch('seneste.json').then(r=>r.json()).then(rows=>{
   const topS=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
   const big=rows.filter(r=>r[2]).sort((a,b)=>b[2]-a[2])[0];
   g('rl').textContent=`${rows.length} offentligt delte fangster fra ${lab(keys.at(-1))} til ${lab(keys[0])}. Flest ${topS[0].toLowerCase()} (${topS[1]}), og den største var en ${big[1].toLowerCase()} på ${big[2]} cm fra ${big[5]}.`;
+  fetch('data/status.json').then(r=>r.json()).then(st=>{const [y,m,d]=st.hentet.split('-');const el=document.createElement('span');
+    el.textContent=` Senest hentet fra Fangstjournalen ${+d}. ${MF[+m-1]} ${y}.`;g('rl').append(el)}).catch(()=>{});
   let cur=keys[0];
   const show=()=>{
     g('mt').innerHTML=keys.map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===cur}">${e(lab(k))}<span>${rows.filter(r=>r[0].endsWith(k)).length}</span></button>`).join('');
@@ -591,44 +584,7 @@ Promise.all([fetch('fangster.json').then(r=>r.json()),fetch('regler.json').then(
     const on=r.f.some(p=>inP(t,p));
     return `<div class="crow"><span class="t"><b>${e(x.a)}${on?'<span class="badge">Fredet i dag</span>':''}</b><small>${e(r.o)}</small></span><span class="bar12">${segs.map(([a,b])=>`<i style="left:${a}%;width:${b-a}%"></i>`).join('')}<u style="left:${today}%"></u></span><span class="mm">${r.m?e(r.m):'–'}</span>${r.n?`<span class="note">${e(r.n)}</span>`:''}</div>`}).join('')).join('');
 }).catch(err=>{g('nusp').textContent='Kunne ikke indlæse data.'});
-// --- logbog: privat i Claude (db) eller lokalt i browseren ---
-let db=null,uid=null,items=[];
-const KEY='fangstkort-logbog';
-const loadLocal=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(x){return []}};
-const saveLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify(items))}catch(x){}};
-function lrender(){
-  const list=[...items].sort((a,b)=>(b.d||'').localeCompare(a.d||''));
-  const kg=list.reduce((s,x)=>s+(+x.w||0),0),big=list.reduce((m,x)=>(+x.w||0)>(+m.w||0)?x:m,{});
-  g('lsum').innerHTML=`<div><b>${list.length}</b><span>fangster</span></div><div><b>${new Set(list.map(x=>(x.a||'').toLowerCase())).size}</b><span>arter</span></div><div><b>${big.w?String(big.w).replace('.',','):'–'}</b><span>${big.w?'kg, største ('+e(big.a)+')':'kg, største fangst'}</span></div>`;
-  g('llist').innerHTML=list.length?list.map(x=>`<div class="lent"><span><b>${e(x.a)}</b> ${x.l?e(x.l)+' cm':''}${x.l&&x.w?' · ':''}${x.w?String(e(x.w)).replace('.',',')+' kg':''}${x.r?' · genudsat':''}<br><small>${e(x.d)}${x.s?' · '+e(x.s):''}${x.g?' · '+e(x.g):''}</small></span><button type="button" data-id="${e(x.id)}" aria-label="Slet fangst">Slet</button>${x.n?`<p>${e(x.n)}</p>`:''}</div>`).join(''):'<p style="color:var(--mute)">Ingen fangster endnu. Den første ligger lige rundt om hjørnet.</p>';
-}
-g('ld').value=new Date(now.getTime()-now.getTimezoneOffset()*6e4).toISOString().slice(0,10);
-g('artl').innerHTML=['Havørred','Gedde','Laks','Aborre','Regnbueørred','Hornfisk','Makrel','Torsk','Bækørred','Søørred','Sandart','Skrubbe','Rødspætte','Sild'].map(a=>`<option value="${a}">`).join('');
-g('lf').onsubmit=async ev=>{ev.preventDefault();
-  const x={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),d:g('ld').value,a:g('la').value.trim(),l:g('ll').value,w:g('lw').value,s:g('ls').value.trim(),g:g('lg').value.trim(),n:g('ln').value.trim(),r:g('lr').checked};
-  if(!x.a)return;items.push(x);lrender();
-  if(db&&uid){try{await db.doc(`data/users/${uid}/log/${x.id}`).set(x)}catch(er){saveLocal()}}else saveLocal();
-  ['la','ll','lw','ln'].forEach(i=>g(i).value='');g('lr').checked=false;g('la').focus();};
-g('llist').onclick=async ev=>{const b=ev.target.closest('button[data-id]');if(!b)return;const id=b.dataset.id;items=items.filter(x=>x.id!==id);lrender();
-  if(db&&uid){try{await db.doc(`data/users/${uid}/log/${id}`).delete()}catch(er){}}else saveLocal();};
-g('lcopy').onclick=()=>{const txt=[...items].sort((a,b)=>(a.d||'').localeCompare(b.d||'')).map(x=>[x.d,x.a,x.l&&x.l+' cm',x.w&&x.w+' kg',x.s,x.g,x.r&&'genudsat',x.n].filter(Boolean).join(' · ')).join('\n');
-  navigator.clipboard?.writeText(txt).then(()=>{g('lcopy').textContent='Kopieret'},()=>{g('lcopy').textContent='Kunne ikke kopiere'});setTimeout(()=>g('lcopy').textContent='Kopiér logbogen',2000)};
-items=loadLocal();lrender();
-g('lst').textContent='Gemmes i denne browser på denne enhed.';
-(async()=>{try{
-  if(!window.claude||!window.claude.use)return;
-  const [d,u]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);
-  if(!d||!u)return; const id=await u.id(); if(!id)return;
-  db=d;uid=id;
-  const local=loadLocal();
-  const snap=await db.collection(`data/users/${uid}/log`).get();
-  const remote=snap.docs.map(x=>x.data());
-  // flyt evt. lokale fangster op i den private logbog
-  for(const x of local){if(!remote.some(r=>r.id===x.id)){try{await db.doc(`data/users/${uid}/log/${x.id}`).set(x);remote.push(x)}catch(er){}}}
-  if(local.length){try{localStorage.removeItem(KEY)}catch(er){}}
-  items=remote;lrender();
-  g('lst').textContent='Gemmes privat til din Claude-konto, så du kan se den på alle dine enheder.';
-}catch(er){}})();
+
 }
 </script>
 </body>

@@ -109,3 +109,10 @@ else if (MODE === 'full') {
 }
 fs.writeFileSync(OUT, '[\n' + result.map(r => JSON.stringify(r)).join(',\n') + '\n]\n');
 console.log(`skrev ${result.length} fangster til ${OUT}`);
+// Dato for seneste hentning. Ved fuld hentning skrives den altid, så repoet har aktivitet mindst en gang
+// om måneden (GitHub slår planlagte workflows fra efter 60 dage uden aktivitet).
+const added = OUT === RAW && MODE !== 'full' ? Math.max(stopAt, 0) : null;
+if (OUT === RAW && (MODE === 'full' || added > 0)) {
+  const dato = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Copenhagen' });
+  fs.writeFileSync('data/status.json', JSON.stringify({ hentet: dato, fangster: result.length }) + '\n');
+}

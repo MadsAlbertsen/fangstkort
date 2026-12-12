@@ -1,0 +1,16 @@
+{
+  "_om": "Håndrettelser til rekordlisten. 'udland': stednavne (små bogstaver, delstreng) der betyder fangst uden for Danmark. 'sted': pænere visningsnavne. 'agn': rettet agn pr. 'dato|art|kg'.",
+  "udland": ["sverige", "svensk", "sandhammeren", "öland", "åtran", "norge", "norwegen", "amerika", "usa", "russisk", "spanien", "venezuela", "flores island"],
+  "sted": {
+    "Nørrekås nv": "Nørrekås Nv",
+    "Københavns Havneområde nord for Langebro": "Københavns Havn",
+    "Nørre-Å v/ Sommersted": "Nørre Å ved Sommersted",
+    "Østerå dalen": "Østerådalen",
+    "Fra Thyborøn til Torsminde": "Thyborøn–Thorsminde",
+    "Djursland fra Grenå til Skødshoved": "Djursland",
+    "Østre Kanalvej, Odense Kanal": "Odense Kanal"
+  },
+  "agn": {
+    "17-04-2017|Søørred|3.46": "Wobler"
+  }
+}

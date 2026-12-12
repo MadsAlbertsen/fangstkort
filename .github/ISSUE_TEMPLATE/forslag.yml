@@ -1,0 +1,20 @@
+name: Forslag til siden
+description: Idé til en forbedring, en ny funktion eller en fejl på Fangstkort Danmark
+title: "Forslag: "
+labels: [forslag]
+body:
+  - type: textarea
+    id: forslag
+    attributes:
+      label: Dit forslag
+      description: Hvad kunne gøre siden bedre? Beskriv gerne, hvad du ville bruge det til.
+    validations:
+      required: true
+  - type: input
+    id: fane
+    attributes:
+      label: Hvilken del af siden handler det om?
+      placeholder: Fx Nu, Kort, Rekorder, Seneste, Regler – eller noget helt nyt
+  - type: markdown
+    attributes:
+      value: Skriv ikke andres navne eller præcise fiskepladser. Alt her er offentligt.

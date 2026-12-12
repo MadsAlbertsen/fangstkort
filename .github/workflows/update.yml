@@ -1,0 +1,40 @@
+name: Opdatér fangster
+on:
+  schedule:
+    - cron: '17 4 * * *'      # hver nat: kun de nyeste fangster (ca. 1-2 min)
+    - cron: '17 2 1 * *'      # den 1. i måneden: fuld hentning (ca. 30 min), fanger rettelser og sletninger
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'incremental eller full'
+        default: incremental
+permissions:
+  contents: write
+concurrency:
+  group: update
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm install --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
+      - name: Hent fra Fangstjournalen
+        run: |
+          MODE="${{ inputs.mode }}"
+          [ "${{ github.event.schedule }}" = "17 2 1 * *" ] && MODE=full
+          node tools/scrape.mjs --mode="${MODE:-incremental}"
+          echo "MODE=${MODE:-incremental}" >> "$GITHUB_ENV"
+      - name: Byg sidens datafiler
+        run: python3 tools/build.py
+      - name: Commit hvis noget er ændret
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ *.json
+          if git diff --cached --quiet; then echo "Ingen ændringer"; exit 0; fi
+          git commit -m "Data: opdateret fra Fangstjournalen ($MODE)"
+          git push
