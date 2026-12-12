@@ -5,10 +5,10 @@ En statisk lystfiskerside (HTML + JSON, ingen build), lavet til Peter. Siden kø
 
 ## Status og næste skridt
 
-1. Repoet hedder i dag `MadsAlbertsen/fangskort` (stavefejl). Omdøb til `fangstkort` under Settings → Repository name.
-2. Læg alle filer i denne mappe i repoets rod (branch `main`) og push.
-3. Slå Pages til: Settings → Pages → Branch `main`, mappe `/ (root)`. Siden kommer på https://madsalbertsen.github.io/fangstkort/
-4. Test i en rigtig browser, at vejret (Open-Meteo) virker på Nu-fanen. Det kunne ikke testes, før siden kom på Pages.
+Flyttet til GitHub Pages 12. dec. 2026: repo `MadsAlbertsen/fangstkort` (omdøbt fra `fangskort`), branch `main`, rod.
+Siden: https://madsalbertsen.github.io/fangstkort/ . `_arkiv/` er i `.gitignore` og pushes ikke.
+
+Mangler: test i en rigtig browser, at vejret (Open-Meteo) virker på Nu-fanen.
 
 Lokal test: `python3 -m http.server 8765` i mappen, og åbn http://localhost:8765. Siden skal serveres over http, fordi den henter JSON med fetch.
 
