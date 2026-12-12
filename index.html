@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fangstkort Danmark</title>
+<meta name="claude:search" content="Lystfiskerside for Danmark med faner for hvad der bider nu, et kort over offentligt delte fangster, rekorder pr. art, seneste fangster, fredningstider og en personlig logbog. Man vælger område, art, måned og år og ser vejr, sol og måne. Mørkeblå havfarver med lyse kort, ligesom en fiskeapp eller fangstdagbog.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sea:light-dark(#0f3d4c,#08232c);--land:light-dark(#e9efe6,#1d2e2a);--landn:light-dark(#d4dcd2,#16221f);--coast:light-dark(#9fb3a6,#2f4640);--bg:light-dark(#ffffff,#0b1417);--ink:light-dark(#11181b,#e6eef0);--mute:light-dark(#566469,#93a4a9);--line:light-dark(#dde4e6,#22333a);--acc:#ff6f59;--lime:#e6f5c8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.nav{position:sticky;top:0;z-index:20;background:var(--sea);border-bottom:1px solid #24525f}
+.nav .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.nav b{font:700 18px "Inter Tight",sans-serif;color:#f2f7f5;margin-right:auto}
+@media(max-width:640px){.nav b{display:none}.nav nav{width:100%;flex-wrap:wrap;justify-content:center;gap:2px}.nav a{padding:0 10px;font-size:14px;min-height:40px}}
+.nav nav{display:flex;gap:6px;overflow-x:auto}
+.nav a{flex:none;font:600 15px Inter,sans-serif;color:#e6f2f0;text-decoration:none;min-height:44px;display:flex;align-items:center;padding:0 12px;border-radius:999px}
+.nav a[aria-current=page]{background:var(--lime);color:#0f3d4c}
+.nav a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+[data-view][hidden]{display:none!important}
+</style>
+<div class="nav"><div class="wrap"><b>Fangstkort Danmark</b><nav aria-label="Sider"><a href="#nu" data-v="nu">Nu</a><a href="#kort" data-v="kort">Kort</a><a href="#rekorder" data-v="rekorder">Rekorder</a><a href="#seneste" data-v="seneste">Seneste</a><a href="#regler" data-v="regler">Regler</a><a href="#logbog" data-v="logbog">Logbog</a></nav></div></div>
+<style>
+.top{background:var(--sea);color:#f2f7f5;padding:22px 0 0}
+.top h1{font-size:clamp(26px,4.4vw,44px);max-width:22ch}
+.top p{color:#bcd3d3;margin:8px 0 14px;max-width:68ch;font-size:15px}
+.top .jump{margin:0 0 6px;font-size:15px}.top .jump a{color:var(--lime);font-weight:600;text-decoration:none;padding:10px 0;display:inline-block}.top .jump a:hover{text-decoration:underline}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:14px;align-items:center}
+.ctl button{font:500 14px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #3d6b75;background:transparent;color:#e6f2f0;cursor:pointer}
+.ctl button[aria-pressed=true]{background:var(--lime);color:#0f3d4c;border-color:var(--lime)}
+.ctl button:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.ctl select{font:500 16px Inter,sans-serif;min-height:40px;border-radius:999px;padding:0 12px;background:#0b2f3a;color:#e6f2f0;border:1px solid #3d6b75}
+.ctl .lbl{color:#bcd3d3;font-size:14px}
+.yr label{display:flex;align-items:center;gap:8px;color:#e6f2f0;font-size:14px;flex:1 1 220px}
+.yr b{font:700 18px "Inter Tight",sans-serif;min-width:2.6em;color:var(--lime)}
+.yr input{flex:1;accent-color:var(--lime);min-height:40px}
+</style>
+<style>
+.nu{background:var(--sea);color:#f2f7f5;padding:22px 0 26px}
+.nu h1{font-size:clamp(28px,4.6vw,46px);max-width:20ch}
+.nu .sub{color:#bcd3d3;margin:8px 0 14px;max-width:66ch;font-size:15px}
+.nu select{font:500 16px Inter,sans-serif;min-height:44px;border-radius:999px;padding:0 14px;background:#0b2f3a;color:#e6f2f0;border:1px solid #3d6b75}
+.nu select:focus-visible{outline:2px solid var(--acc)}
+.ngrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;margin-top:16px}
+@media(max-width:820px){.ngrid{grid-template-columns:minmax(0,1fr)}}
+.card2{background:#0b2f3a;border:1px solid #24525f;border-radius:14px;padding:16px 18px}
+.card2 h3{font:600 13px Inter,sans-serif;color:var(--lime);margin:0 0 10px}
+.sprow{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:4px 12px;padding:10px 0;border-top:1px solid #24525f}
+.sprow:first-of-type{border-top:0;padding-top:0}
+.sprow b{font:700 26px "Inter Tight",sans-serif;color:var(--lime);line-height:1}
+.sprow .n{font:600 17px Inter,sans-serif}
+.sprow .d{grid-column:2;font-size:14px;color:#bcd3d3}
+.sky{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sky div{display:grid}.sky span{font-size:13px;color:#bcd3d3}.sky b{font:700 22px "Inter Tight",sans-serif}
+.wx{margin-top:4px;font-size:15px}.wx a{color:var(--lime)}
+.fred{display:flex;flex-wrap:wrap;gap:6px}
+.fred span{font-size:13px;padding:4px 10px;border-radius:999px;background:#3a1f1a;color:#ffd2c8;border:1px solid #6b3a30}
+.fred em{font-style:normal;color:#bcd3d3;font-size:13px}
+.tipsw{padding-top:24px;padding-bottom:30px}
+.tipsw h2{font-size:clamp(22px,3vw,30px);margin-bottom:6px}
+.tipsw .lead{color:var(--mute);margin:0 0 12px;max-width:72ch}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:10px}
+.tip{border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:6px}
+.tip .h{display:flex;gap:8px;align-items:center;font-weight:600}
+.tip .h i{width:10px;height:10px;border-radius:50%;border:1px solid rgba(0,0,0,.25)}
+.tip .h span{margin-left:auto;font:400 13px Inter,sans-serif;color:var(--mute)}
+.tip p{margin:0;font-size:15px}
+.tip.now{border-color:var(--acc)}
+</style>
+<div data-view="nu" hidden>
+<section class="nu"><div class="wrap">
+<h1 id="nuh">Det bider lige nu</h1>
+<p class="sub" id="nus">Ud fra de offentligt delte fangster i samme tid på året.</p>
+<label class="sr" for="nureg" style="color:#bcd3d3;font-size:14px;margin-right:8px">Område</label><select id="nureg"></select>
+<div class="ngrid">
+<div class="card2"><h3 id="nuspt">Mest fangede arter</h3><div id="nusp"></div></div>
+<div style="display:grid;gap:14px;align-content:start">
+<div class="card2"><h3>Vejr</h3><div id="nuwx" class="wx">Henter vejret …</div></div>
+<div class="card2"><h3>Sol og måne i dag</h3><div class="sky" id="nusky"></div></div>
+<div class="card2"><h3>Fredet i dag</h3><div class="fred" id="nufred"></div></div>
+</div></div>
+</div></section>
+<section class="wrap tipsw"><h2>Tips fra fiskerne</h2>
+<p class="lead">Gode råd fra fiskernes egne beretninger i Fangstjournalen, skrevet om og uden navne. Tips fra samme tid på året er markeret med orange.</p>
+<div class="tgrid" id="tips"></div></section>
+</div>
+<div data-view="kort" hidden>
+<header class="top"><div class="wrap">
+<h1 id="hl">Fangstkort over Danmark</h1>
+<p id="sub">Offentligt delte "pralefangster" fra DTU's Fangstjournalen, samlet i felter på ca. 10 km. Vælg art, måned og år, eller afspil årene. Tryk på en cirkel for at vælge området, og dobbelttryk for at zoome ind på det.</p>
+<div class="ctl" id="spc" role="group" aria-label="Fiskeart"></div>
+<div class="ctl"><span class="lbl">Måned</span><select id="mon" aria-label="Måned"><option value="-1">Hele året</option></select></div>
+<div class="ctl yr"><span class="lbl">År</span><label>fra <b id="y0v"></b><input type="range" id="y0" aria-label="Fra år"></label><label>til <b id="y1v"></b><input type="range" id="y1" aria-label="Til år"></label><button type="button" id="play" aria-pressed="false">Afspil år for år</button></div>
+</div></header>
+
+<style>
+.main{background:var(--sea)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:0;align-items:stretch}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.mapw{position:relative}
+#map{width:100%;display:block;touch-action:none;cursor:grab}
+#map:active{cursor:grabbing}
+.zb{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
+.zb button{width:44px;height:44px;border-radius:10px;border:1px solid #3d6b75;background:#0b2f3a;color:#e6f2f0;font:600 20px Inter,sans-serif;cursor:pointer}
+.zb button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.zh{position:absolute;left:12px;bottom:10px;color:#e6f2f0;background:rgba(8,35,44,.8);padding:3px 8px;border-radius:6px;font-size:13px;pointer-events:none}
+#map .land{fill:var(--land);stroke:var(--coast);stroke-width:.8;vector-effect:non-scaling-stroke}
+#map .land.nb{fill:var(--landn)}
+#map .pt{cursor:pointer;stroke:#0f3d4c;stroke-width:1;fill-opacity:.85;transition:opacity .2s}
+#map .pt.dim{opacity:.3}
+#map .pt.on{stroke:#fff;stroke-width:3;fill-opacity:1}
+#map .ring{fill:none;stroke:var(--acc);stroke-width:3;pointer-events:none;animation:pulse 1.6s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.7)}}
+#map text.sel{font-size:14px;font-weight:700}
+.chip[hidden]{display:none}
+.chip{position:absolute;left:12px;top:12px;display:flex;align-items:center;gap:8px;background:var(--acc);color:#1a0d0a;font:600 15px Inter,sans-serif;padding:6px 6px 6px 14px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.25);max-width:calc(100% - 90px)}
+.chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip button{width:36px;height:36px;border-radius:50%;border:0;background:rgba(0,0,0,.15);color:inherit;font:600 18px Inter,sans-serif;cursor:pointer;flex:none}
+.chip button:focus-visible{outline:2px solid #fff}
+#map text{font:600 11px Inter,sans-serif;fill:#fff;pointer-events:none;paint-order:stroke;stroke:#0f3d4c;stroke-width:3px}
+.pane{background:var(--bg);padding:18px 18px 22px;border-left:1px solid var(--line)}
+@media(max-width:860px){.pane{border-left:0;border-top:1px solid var(--line)}}
+.pane h2{font-size:24px;margin-bottom:2px}
+.pane .m{color:var(--mute);font-size:14px;margin:0 0 14px}
+.pane h3{font:600 13px Inter,sans-serif;color:var(--mute);margin:16px 0 6px}
+.row{display:grid;grid-template-columns:8.5em minmax(0,1fr) 2.4em;gap:8px;align-items:center;font-size:14px;margin:4px 0}
+.row .b{height:10px;border-radius:5px;background:var(--line)}
+.row .b i{display:block;height:100%;border-radius:5px}
+.row span:last-child{text-align:right;color:var(--mute);font-variant-numeric:tabular-nums}
+.mo{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;align-items:end;height:64px}
+.mo i{background:var(--acc);border-radius:3px 3px 0 0;min-height:2px}
+.mol{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;font-size:11px;color:var(--mute);text-align:center}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{font-size:13px;background:var(--line);padding:3px 9px;border-radius:999px}
+</style>
+<section class="main"><div class="wrap grid">
+<div class="mapw"><svg id="map" role="img" aria-label="Kort over Danmark med fangstområder"></svg>
+<div class="chip" id="chip" hidden><span id="chipt"></span><button type="button" id="chipx" aria-label="Fravælg område">×</button></div>
+<div class="zb"><button type="button" id="zin" aria-label="Zoom ind">+</button><button type="button" id="zout" aria-label="Zoom ud">−</button><button type="button" id="zrs" aria-label="Vis hele Danmark" style="font-size:14px">⤢</button></div>
+<span class="zh">Scroll eller knib for at zoome · træk for at flytte</span></div>
+<aside class="pane" id="pane" aria-live="polite"><h2>Hele Danmark</h2><p class="m">Indlæser data …</p></aside>
+</div></section>
+<section class="wrap figs">
+<div class="fr" id="figs"></div>
+<ul class="note">
+<li>Kilde: de offentlige pralefangster på fangstjournalen.dtu.dk, 2015–2026 (de få ældre fangster tælles med under 2015). Det er kun de fangster, fiskerne selv har valgt at vise frem, og ikke DTU's samlede database. Data er derfor skævt fordelt mod store fisk og ivrige fiskere.</li>
+<li>Positionerne er rundet til 0,1° (cirka 10 km), så ingen enkelte fiskepladser kan udpeges. Fiskernes navne er ikke gemt.</li>
+<li>Fangster, hvor siden viste en position, der tydeligvis var overtaget fra den forrige fangst, er sorteret fra. Det samme gælder fangster uden position og fangster uden for Danmark.</li>
+</ul>
+</section>
+</div>
+
+<style>
+.rec{padding-top:26px;padding-bottom:30px}
+.rec h2{font-size:clamp(24px,3.2vw,34px);margin-bottom:6px}
+.rec .lead{color:var(--mute);margin:0 0 14px;max-width:70ch}
+.mtabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.mtabs button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.mtabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mtabs button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.mtabs span{opacity:.65;font-size:13px;margin-left:4px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px}
+.card{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:2px}
+.card .sp{display:flex;align-items:center;gap:8px;font-weight:600}
+.card .sp i{width:12px;height:12px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.25)}
+.card .sz{font:700 28px "Inter Tight",sans-serif;line-height:1.1}
+.card .sz small{font:500 14px Inter,sans-serif;color:var(--mute)}
+.card .pl{font-size:14px}
+.card .mt{font-size:13px;color:var(--mute)}
+</style>
+<style>
+.rek{padding-top:26px;padding-bottom:10px}
+.rek h2{font-size:clamp(24px,3.2vw,34px);margin-bottom:6px}
+.rek .lead{color:var(--mute);margin:0 0 14px;max-width:72ch}
+.rtabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:14px;scrollbar-width:thin}
+.rtabs button{flex:none;font:500 15px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:7px}
+.rtabs button i{width:10px;height:10px;border-radius:50%;border:1px solid rgba(0,0,0,.25)}
+.rtabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rtabs button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.rbody{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:820px){.rbody{grid-template-columns:minmax(0,1fr)}}
+.top10{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.top10 .hd{background:var(--sea);color:#f2f7f5;padding:16px 18px}
+.top10 .hd span{font:600 13px Inter,sans-serif;color:var(--lime)}
+.top10 .hd b{display:block;font:700 46px "Inter Tight",sans-serif;line-height:1.05}
+.top10 .hd b small{font:500 16px Inter,sans-serif;color:#bcd3d3}
+.top10 .hd p{margin:2px 0 0;font-size:14px;color:#bcd3d3}
+.top10 ol{list-style:none;margin:0;padding:6px 0}
+.top10 li{display:grid;grid-template-columns:2em 4.6em minmax(0,1fr);gap:4px 10px;padding:9px 18px;align-items:baseline;border-top:1px solid var(--line)}
+.top10 li:first-child{border-top:0}
+.top10 .r{color:var(--mute);font-variant-numeric:tabular-nums}
+.top10 .k{font:700 19px "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.top10 .s{font-size:14px}.top10 .s small{display:block;color:var(--mute);font-size:13px}
+.top10 .bar{grid-column:2/4;height:4px;border-radius:2px;background:var(--line)}
+.top10 .bar i{display:block;height:100%;border-radius:2px}
+.dtu{border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.dtu h3{font:600 13px Inter,sans-serif;color:var(--mute);margin:0 0 8px}
+.dtu .st{margin:0 0 12px;font-size:15px}
+.dtu .rg{font-size:14px;background:var(--line);border-radius:8px;padding:8px 10px;margin:0 0 12px}
+.facts{display:grid;gap:10px;margin:0 0 12px}
+.facts div{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:10px;align-items:baseline;font-size:14px}
+.facts b{font:700 20px "Inter Tight",sans-serif;color:var(--acc)}
+.meth .row{grid-template-columns:6em minmax(0,1fr) 2.6em}
+.dtu .tu{font-size:13px;color:var(--mute);margin:10px 0 0}
+.dtu .src{font-size:13px;color:var(--mute);margin:8px 0 0}
+.dtu .src a{color:inherit}
+</style>
+<div data-view="rekorder" id="v-rekorder" hidden>
+<section class="wrap rek" id="rekorder">
+<h2>Rekorder: top 10 pr. art</h2>
+<p class="lead" id="rkl">Vælg en art for at se de tungeste fangster blandt de offentligt delte fangster i Danmark.</p>
+<div class="rtabs" id="rtabs" role="group" aria-label="Vælg art"></div>
+<div class="rbody"><div class="top10" id="top10"></div><aside class="dtu" id="dtu"></aside></div>
+</section>
+<style>
+.off{padding-top:26px;padding-bottom:34px}
+.off h2{font-size:clamp(22px,3vw,30px);margin-bottom:6px}
+.off .lead{color:var(--mute);margin:0 0 12px;max-width:72ch}
+.off input{font:16px Inter,sans-serif;min-height:44px;width:min(100%,340px);padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:12px}
+.off input:focus-visible{outline:2px solid var(--acc)}
+.off table{width:100%;border-collapse:collapse;font-size:15px}
+.off th{text-align:left;font:600 13px Inter,sans-serif;color:var(--mute);border-bottom:2px solid var(--ink);padding:8px 10px}
+.off td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top}
+.off td.k{font:700 17px "Inter Tight",sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.off td small{color:var(--mute)}
+.off .src{font-size:13px;color:var(--mute);margin-top:12px}.off .src a{color:inherit}
+.rekbox{background:var(--line);border-radius:10px;padding:10px 12px;margin:0 0 12px;font-size:14px}
+.rekbox b{font:700 22px "Inter Tight",sans-serif;color:var(--ink)}
+</style>
+<section class="wrap off" id="officielle">
+<h2>Officielle danske rekorder</h2>
+<p class="lead">De største stangfangede fisk i Danmark, godkendt af Det Danske Rekordudvalg. Rekorder i put & take-søer står på en særskilt liste og er ikke med her.</p>
+<input type="search" id="offq" placeholder="Søg efter art, fx gedde" aria-label="Søg i rekordlisten">
+<div class="scroll"><table class="stack"><thead><tr><th>Art</th><th>Rekord</th><th>Vægt</th><th>Sted</th><th>År</th></tr></thead><tbody id="offb"></tbody></table></div>
+<p class="src">Kilde: <a href="https://www.danskefiskerekorder.dk/danske-rekorder/rekordliste/">Danskefiskerekorder.dk, den officielle danske rekordliste</a>. Fiskernes navne er udeladt.</p>
+</section>
+</div>
+
+<div data-view="seneste" id="v-seneste" hidden>
+<section class="wrap rec" id="seneste">
+<h2 id="rh">Fanget de seneste 3 måneder</h2>
+<p class="lead" id="rl"></p>
+<div class="mtabs" id="mt" role="group" aria-label="Måned"></div>
+<div class="cards" id="cards"></div>
+</section>
+</div>
+<style>
+.rg2{padding-top:26px;padding-bottom:20px}
+.rg2 h2{font-size:clamp(24px,3.2vw,34px);margin-bottom:6px}
+.rg2 .lead{color:var(--mute);margin:0 0 14px;max-width:72ch}
+.cal{display:grid;gap:2px}
+.crow{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) 7em;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+@media(max-width:700px){.crow{grid-template-columns:minmax(0,1fr) 6em}.crow .bar12{grid-column:1/3;grid-row:2}}
+.crow .t b{display:block;font-weight:600}.crow .t small{color:var(--mute);font-size:13px}
+.crow .mm{font:700 16px "Inter Tight",sans-serif;text-align:right}
+.bar12{position:relative;height:22px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar12 i{position:absolute;top:0;bottom:0;background:var(--acc);opacity:.85}
+.bar12 u{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink)}
+.mlab{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) 7em;gap:12px;font-size:12px;color:var(--mute)}
+.mlab div{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+@media(max-width:700px){.mlab{grid-template-columns:minmax(0,1fr)}.mlab>span{display:none}}
+.crow .note{grid-column:1/-1;font-size:13px;color:var(--mute);margin-top:-4px}
+.badge{display:inline-block;font:600 12px Inter,sans-serif;background:var(--acc);color:#1a0d0a;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px}
+.rg2 .src{font-size:13px;color:var(--mute);margin-top:14px}.rg2 .src a{color:inherit}
+.lb{padding-top:26px;padding-bottom:34px}
+.lb h2{font-size:clamp(24px,3.2vw,34px);margin-bottom:6px}
+.lb .lead{color:var(--mute);margin:0 0 14px;max-width:72ch}
+.lbg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px;align-items:start}
+@media(max-width:820px){.lbg{grid-template-columns:minmax(0,1fr)}}
+.lb form{border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:10px}
+.lb label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+.lb input,.lb select,.lb textarea{font:16px Inter,sans-serif;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px}
+.lb textarea{min-height:70px;resize:vertical}
+.lb .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.lb .chk{display:flex;gap:8px;align-items:center;color:var(--ink);font-size:15px}.lb .chk input{min-height:0;width:20px;height:20px}
+.btn{font:600 15px Inter,sans-serif;min-height:44px;border-radius:999px;border:0;background:var(--sea);color:#f2f7f5;padding:0 18px;cursor:pointer}
+.btn.alt{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn:focus-visible,.lb input:focus-visible,.lb select:focus-visible,.lb textarea:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.lsum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.lsum div{border:1px solid var(--line);border-radius:12px;padding:10px 12px}.lsum b{display:block;font:700 26px "Inter Tight",sans-serif}.lsum span{font-size:13px;color:var(--mute)}
+.lent{border-top:1px solid var(--line);padding:10px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}
+.lent b{font-weight:600}.lent small{color:var(--mute);font-size:13px}.lent p{grid-column:1/-1;margin:0;font-size:14px}
+.lent button{background:none;border:0;color:var(--mute);font-size:14px;cursor:pointer;min-height:44px;padding:0 6px}
+.lstore{font-size:13px;color:var(--mute);margin-top:10px}
+</style>
+<div data-view="regler" hidden>
+<section class="wrap rg2"><h2>Fredningstider og mindstemål</h2>
+<p class="lead" id="rgl">De orange felter viser, hvornår arten er fredet. Den lodrette streg er dags dato.</p>
+<div class="mlab"><span></span><div id="mlab"></div><span></span></div>
+<div class="cal" id="cal"></div>
+<p class="src">Kilde: <a href="https://mst.dk/borger/lyst-og-fritidsfiskeri/mindstemaal-og-fredningstider">Miljøstyrelsen: Mindstemål og fredningstider</a> og bekendtgørelse nr. 1198 af 7. juni 2021 om ferskvand. Reglerne er forenklede. Der findes lokale undtagelser og særregler i mange vandløb og foreningsvande, så tjek altid de gældende regler, før du tager af sted.</p>
+</section></div>
+<div data-view="logbog" hidden>
+<section class="wrap lb"><h2>Min logbog</h2>
+<p class="lead">Skriv dine egne ture og fangster ned. De gemmes kun til dig og vises ikke for andre.</p>
+<div class="lbg">
+<form id="lf" autocomplete="off">
+<div class="two"><label>Dato<input type="date" id="ld" required></label><label>Art<input id="la" list="artl" required placeholder="Fx havørred"></label></div>
+<datalist id="artl"></datalist>
+<div class="two"><label>Længde (cm)<input type="number" id="ll" min="0" step="0.5" inputmode="decimal"></label><label>Vægt (kg)<input type="number" id="lw" min="0" step="0.01" inputmode="decimal"></label></div>
+<label>Sted<input id="ls" placeholder="Fx Knebel Vig"></label>
+<label>Agn eller flue<input id="lg" placeholder="Fx kobberbasse"></label>
+<label>Noter<textarea id="ln" placeholder="Vejr, vind, vandstand, tidspunkt …"></textarea></label>
+<label class="chk"><input type="checkbox" id="lr"> Genudsat</label>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="submit">Gem fangst</button><button class="btn alt" type="button" id="lcopy">Kopiér logbogen</button></div>
+<p class="lstore" id="lst"></p>
+</form>
+<div><div class="lsum" id="lsum"></div><div id="llist"></div></div>
+</div></section></div>
+
+<style>
+.figs{padding-top:26px;padding-bottom:8px}
+.fr{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;border-top:2px solid var(--ink);padding-top:14px}
+.fr b{display:block;font:700 34px "Inter Tight",sans-serif;line-height:1.1}
+.fr span{color:var(--mute);font-size:14px}
+.note{color:var(--mute);font-size:14px;max-width:80ch;padding:10px 0 34px}
+.note li{margin:4px 0}
+</style>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+{
+const MN=['jan','feb','mar','apr','maj','jun','jul','aug','sep','okt','nov','dec'];
+const COL={'Havørred':'#e6f5c8','Gedde':'#7fd1a8','Laks':'#ff9a7a','Hornfisk':'#7cc6f0','Regnbueørred':'#f5c26b','Makrel':'#9fa8ff','Torsk':'#d6a8f0','Aborre':'#ffd84d','Skrubbe':'#c9b89a'};
+const col=s=>COL[s]||'#b7c4c8';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const B=[7.6,54.4,15.4,57.9];
+let F,R=[],L=[],sp='Alle',mo=-1,y0=0,y1=0,sel=null,timer=null;
+const svg=d3.select('#map'),W=900,H=760;
+svg.attr('viewBox',`0 0 ${W} ${H}`);
+const proj=d3.geoMercator().fitExtent([[8,8],[W-8,H-8]],{type:'MultiPoint',coordinates:[[B[0],B[1]],[B[2],B[3]]]});
+const path=d3.geoPath(proj);
+const gL=svg.append('g'),gP=svg.append('g'),gS=svg.append('g'),gT=svg.append('g');
+let T=d3.zoomIdentity;
+const zoom=d3.zoom().scaleExtent([1,8]).translateExtent([[0,0],[W,H]]).on('zoom',e=>{T=e.transform;gL.attr('transform',T);place()});
+svg.call(zoom).on('dblclick.zoom',null);
+const $=id=>document.getElementById(id);
+const top=(o,k)=>Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,k);
+const add=(o,k)=>o[k]=(o[k]||0)+1;
+// rækker der passer til filtrene (felt: [lat*10, lng*10, år-2000, måned, art, agn, sted, antal])
+function rows(){return R.filter(r=>r[2]+2000>=y0&&r[2]+2000<=y1&&(mo<0||r[3]===mo+1)&&(sp==='Alle'||F.s[r[4]]===sp))}
+function cells(rs){
+  const m=new Map();
+  for(const r of rs){const k=r[0]+','+r[1];let c=m.get(k);if(!c){c={k,la:r[0]/10,ln:r[1]/10,n:0,s:{},p:{}};m.set(k,c)}
+    c.n++;add(c.s,F.s[r[4]]);if(r[6]>=0)add(c.p,F.p[r[6]])}
+  return [...m.values()].map(c=>({...c,top:top(c.s,1)[0][0],name:(top(c.p,1)[0]||['Ukendt sted'])[0]})).sort((a,b)=>b.n-a.n);
+}
+const yl=()=>y0===y1?String(y0):y0+'–'+y1;
+let CS=[];
+const zf=()=>Math.sqrt(T.k);
+function draw(){
+  const rs=rows(),cs=cells(rs);CS=cs;
+  if(sel&&!cs.some(c=>c.k===sel))sel=null;
+  const mx=d3.max(cs,c=>c.n)||1,rsz=d3.scaleSqrt().domain([0,mx]).range([0,30]);
+  cs.forEach(c=>c.br=Math.max(7,rsz(c.n)));
+  gP.selectAll('circle').data(cs,c=>c.k).join('circle').attr('class','pt')
+    .attr('fill',c=>col(sp==='Alle'?c.top:sp)).classed('on',c=>sel===c.k).classed('dim',c=>sel&&sel!==c.k)
+    .on('click',(e,c)=>{sel=sel===c.k?null:c.k;draw()}).on('dblclick',(e,c)=>{e.stopPropagation();const [x,y]=proj([c.ln,c.la]);svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(W/2,H/2).scale(Math.max(T.k,5)).translate(-x,-y))})
+    .selectAll('title').data(c=>[c]).join('title').text(c=>c.name+': '+c.n+' rapporter');
+  gP.selectAll('circle.on').raise();
+  const sc=cs.find(c=>c.k===sel);
+  gS.selectAll('circle').data(sc?[sc]:[],c=>c.k).join('circle').attr('class','ring');
+  const lab=sel?(sc?[sc]:[]):cs.slice(0,8);
+  gT.selectAll('text').data(lab,c=>c.k).join('text').classed('sel',!!sel).text(c=>c.name);
+  $('chip').hidden=!sc; if(sc)$('chipt').textContent=`${sc.name} · ${sc.n} rapporter`;
+  place();
+  const what=sp==='Alle'?'Fangster':sp, when=(mo>=0?MN[mo]+' ':'')+yl();
+  $('hl').textContent=cs.length?`${what}, ${when}: flest rapporter ved ${cs[0].name}`:`Ingen ${what.toLowerCase()} i ${when}`;
+  pane(sel?rs.filter(r=>r[0]+','+r[1]===sel):rs,cs);figs(rs,cs);
+}
+// placering og størrelse følger zoom: cirkler vokser med kvadratroden af zoomfaktoren
+function place(){
+  const z=zf(),xy=c=>T.apply(proj([c.ln,c.la]));
+  gP.selectAll('circle').attr('cx',c=>xy(c)[0]).attr('cy',c=>xy(c)[1]).attr('r',c=>c.br*z);
+  gS.selectAll('circle').attr('cx',c=>xy(c)[0]).attr('cy',c=>xy(c)[1]).attr('r',c=>c.br*z+4);
+  gT.selectAll('text').attr('x',c=>xy(c)[0]+c.br*z+6).attr('y',c=>xy(c)[1]+5);
+}
+function bars(list,max,c){return list.map(([k,n])=>`<div class="row"><span>${esc(k)}</span><span class="b"><i style="width:${n/max*100}%;background:${c||col(k)}"></i></span><span>${n}</span></div>`).join('')}
+function pane(rs,cs){
+  const s={},b={},p={},m=Array(12).fill(0),yr={};
+  for(const r of rs){add(s,F.s[r[4]]);if(r[5]>=0)add(b,F.b[r[5]]);if(r[6]>=0)add(p,F.p[r[6]]);m[r[3]-1]++;add(yr,r[2]+2000)}
+  const sps=top(s,8),bt=top(b,6),mm=Math.max(...m,1);
+  const ys=[];for(let y=y0;y<=y1;y++)ys.push([y,yr[y]||0]);const ym=Math.max(1,...ys.map(x=>x[1]));
+  const t=sel?(cs.find(c=>c.k===sel)||{name:'Område'}).name:'Hele Danmark';
+  $('pane').innerHTML=`<h2>${esc(t)}</h2><p class="m">${sel?'<b style="color:var(--acc)">Valgt område</b> · ':''}${rs.length} fangstrapporter · ${yl()}</p>
+  ${rs.length?`<h3>Arter</h3>${bars(sps,sps[0][1])}`:'<p class="m">Ingen fangster med de valgte filtre.</p>'}
+  ${ys.length>1?`<h3>Pr. år</h3><div class="mo" style="grid-template-columns:repeat(${ys.length},minmax(0,1fr))">${ys.map(([y,v])=>`<i title="${y}: ${v}" style="height:${v/ym*100}%;background:var(--lime)"></i>`).join('')}</div><div class="mol" style="grid-template-columns:repeat(${ys.length},minmax(0,1fr))">${ys.map(([y],i)=>`<span>${i%2?'':"'"+String(y).slice(2)}</span>`).join('')}</div>`:''}
+  <h3>Hvornår på året</h3><div class="mo">${m.map(v=>`<i style="height:${v/mm*100}%"></i>`).join('')}</div><div class="mol">${MN.map(x=>`<span>${x[0]}</span>`).join('')}</div>
+  ${bt.length?`<h3>Mest brugte agn</h3>${bars(bt,bt[0][1],'var(--acc)')}`:''}
+  ${sel?`<h3>Fiskesteder i feltet</h3><div class="tags">${top(p,8).map(([k])=>`<span>${esc(k)}</span>`).join('')}</div>`:''}`;
+}
+function figs(rs,cs){
+  const f=[[R.length.toLocaleString('da-DK'),'fangstrapporter med position i alt'],[rs.length.toLocaleString('da-DK'),'rapporter i det aktuelle filter'],[cs.length,'områder i filteret'],[cs[0]?cs[0].name:'–','største område i filteret']];
+  $('figs').innerHTML=f.map(([a,b])=>`<div><b>${esc(a)}</b><span>${b}</span></div>`).join('');
+}
+function chips(){
+  const a={};R.forEach(r=>add(a,F.s[r[4]]));
+  const ts=['Alle',...top(a,9).map(x=>x[0])],c=$('spc');
+  c.innerHTML=ts.map(s=>`<button type="button" data-s="${esc(s)}" aria-pressed="${s===sp}">${esc(s)}</button>`).join('');
+  c.onclick=e=>{const b=e.target.closest('button');if(!b)return;sp=b.dataset.s;c.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()};
+}
+$('chipx').onclick=()=>{sel=null;draw()};
+$('zin').onclick=()=>svg.transition().duration(300).call(zoom.scaleBy,1.8);
+$('zout').onclick=()=>svg.transition().duration(300).call(zoom.scaleBy,1/1.8);
+$('zrs').onclick=()=>svg.transition().duration(400).call(zoom.transform,d3.zoomIdentity);
+const ms=$('mon');
+ms.innerHTML+=MN.map((m,i)=>`<option value="${i}">${m[0].toUpperCase()+m.slice(1)}</option>`).join('');
+ms.onchange=()=>{mo=+ms.value;draw()};
+function setY(a,b){y0=Math.min(a,b);y1=Math.max(a,b);$('y0').value=y0;$('y1').value=y1;$('y0v').textContent=y0;$('y1v').textContent=y1;draw()}
+$('y0').oninput=e=>{stop();setY(+e.target.value,Math.max(+e.target.value,y1))};
+$('y1').oninput=e=>{stop();setY(Math.min(y0,+e.target.value),+e.target.value)};
+let YMIN,YMAX;
+function stop(){if(timer){clearInterval(timer);timer=null;$('play').setAttribute('aria-pressed','false');$('play').textContent='Afspil år for år'}}
+$('play').onclick=()=>{
+  if(timer){stop();setY(YMIN,YMAX);return}
+  let y=YMIN;setY(y,y);$('play').setAttribute('aria-pressed','true');$('play').textContent='Stop';
+  timer=setInterval(()=>{y++;if(y>YMAX){stop();setY(YMIN,YMAX);return}setY(y,y)},1300);
+};
+Promise.all([fetch('land.json').then(r=>r.json()),fetch('fangster.json').then(r=>r.json())]).then(([land,data])=>{
+  L=land;F=data;R=data.r.filter(r=>r[1]/10>=B[0]&&r[1]/10<=B[2]&&r[0]/10>=B[1]&&r[0]/10<=B[3]);
+  const ys=R.map(r=>r[2]+2000);YMIN=Math.max(2015,Math.min(...ys));YMAX=Math.max(...ys);
+  // de få fangster fra før 2015 tælles med i det første år på skyderen
+  R.forEach(r=>{if(r[2]+2000<YMIN)r[2]=YMIN-2000});
+  for(const id of ['y0','y1']){const e=$(id);e.min=YMIN;e.max=YMAX;e.step=1}
+  gL.selectAll('path').data(L).join('path').attr('class',d=>'land'+(d.dk?'':' nb')).attr('d',d=>{let g={type:'Polygon',coordinates:[d.c]};if(d3.geoArea(g)>2*Math.PI)g={type:'Polygon',coordinates:[d.c.slice().reverse()]};return path(g)});
+  chips();setY(YMIN,YMAX);
+}).catch(e=>{$('pane').innerHTML='<h2>Kunne ikke indlæse data</h2><p class="m">'+esc(e.message)+'</p>'});
+}
+
+{
+const MF=['januar','februar','marts','april','maj','juni','juli','august','september','oktober','november','december'];
+const COLR={'Havørred':'#e6f5c8','Gedde':'#7fd1a8','Laks':'#ff9a7a','Hornfisk':'#7cc6f0','Regnbueørred':'#f5c26b','Makrel':'#9fa8ff','Torsk':'#d6a8f0','Aborre':'#ffd84d','Skrubbe':'#c9b89a'};
+const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const g=id=>document.getElementById(id);
+const fmt=n=>String(n).replace('.',',');
+fetch('seneste.json').then(r=>r.json()).then(rows=>{
+  const keys=[...new Set(rows.map(r=>r[0].slice(3)))];
+  const lab=k=>MF[+k.slice(0,2)-1]+' '+k.slice(3);
+  const cnt={};rows.forEach(r=>cnt[r[1]]=(cnt[r[1]]||0)+1);
+  const topS=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
+  const big=rows.filter(r=>r[2]).sort((a,b)=>b[2]-a[2])[0];
+  g('rl').textContent=`${rows.length} offentligt delte fangster fra ${lab(keys.at(-1))} til ${lab(keys[0])}. Flest ${topS[0].toLowerCase()} (${topS[1]}), og den største var en ${big[1].toLowerCase()} på ${big[2]} cm fra ${big[5]}.`;
+  let cur=keys[0];
+  const show=()=>{
+    g('mt').innerHTML=keys.map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===cur}">${e(lab(k))}<span>${rows.filter(r=>r[0].endsWith(k)).length}</span></button>`).join('');
+    g('cards').innerHTML=rows.filter(r=>r[0].endsWith(cur)).map(r=>{
+      const [d,m]=r[0].split('-');
+      const sz=r[2]?`${r[2]} <small>cm</small>`:(r[3]?`${fmt(r[3])} <small>kg</small>`:'–');
+      const extra=r[2]&&r[3]?` · ${fmt(r[3])} kg`:'';
+      return `<div class="card"><span class="sp"><i style="background:${COLR[r[1]]||'#b7c4c8'}"></i>${e(r[1])}</span><span class="sz">${sz}</span><span class="pl">${e(r[5]||'Ukendt sted')}</span><span class="mt">${+d}. ${MF[+m-1].slice(0,3)}.${r[4]?' · '+e(r[4]):''}${extra}</span></div>`}).join('');
+  };
+  g('mt').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;cur=b.dataset.k;show()};
+  show();
+}).catch(()=>{g('seneste').hidden=true});
+}
+
+{
+const MF=['jan','feb','mar','apr','maj','jun','jul','aug','sep','okt','nov','dec'];
+const CL={'Havørred':'#e6f5c8','Gedde':'#7fd1a8','Laks':'#ff9a7a','Hornfisk':'#7cc6f0','Regnbueørred':'#f5c26b','Makrel':'#9fa8ff','Torsk':'#d6a8f0','Aborre':'#ffd84d','Skrubbe':'#c9b89a'};
+const SRC={rap:['DTU Aqua: Status på 18 fiskearter i dansk lystfiskeri (2023)','https://cdn.fishingindenmark.info/media/dgjb1fcy/status-paa-18-fiskearter-som-indgaar-i-det-danske-lystfiskeri-1707.pdf'],
+cr:['Skov m.fl. 2022, Fisheries Research','https://doi.org/10.1016/j.fishres.2022.106451'],
+fyn:['DTU Aqua-rapport 339-2019: Lystfiskeri langs kysten på Fyn','https://www.aqua.dtu.dk/-/media/institutter/aqua/publikationer/forskningsrapporter_301_351/339-2019-lystfiskeri-langs-kysten-paa-fyn-om-foraaret-i.pdf']};
+const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const kg=n=>String(n).replace('.',',');
+const dt=d=>{const [a,b,c]=d.split('-');return `${+a}. ${MF[+b-1]}. ${c}`};
+const g=id=>document.getElementById(id);
+Promise.all([fetch('rekorder.json').then(r=>r.json()),fetch('dtu.json').then(r=>r.json()).catch(()=>({})),fetch('danske_rekorder.json').then(r=>r.json()).catch(()=>[])]).then(([R,D,O])=>{
+  const ALIAS={'Almindelig ulk':'Ulk'};
+  let cur=R[0][0];
+  const tot=R.reduce((s,x)=>s+x[1],0);
+  g('rkl').textContent=`Vælg en art for at se de 10 tungeste fangster blandt ${tot.toLocaleString('da-DK')} vejede, offentligt delte fangster i Danmark. Vægten er fiskernes egne tal. Tydelige tastefejl, hvor vægt og længde ikke passer sammen, og fangster af flere fisk på én gang er sorteret fra.`;
+  const tabs=()=>{g('rtabs').innerHTML=R.map(([a,n])=>`<button type="button" data-a="${e(a)}" aria-pressed="${a===cur}"><i style="background:${CL[a]||'#b7c4c8'}"></i>${e(a)}</button>`).join('')};
+  const show=()=>{
+    const [a,n,l]=R.find(x=>x[0]===cur),t=l[0],mx=t[0];
+    g('top10').innerHTML=`<div class="hd"><span>Nr. 1 · ${e(a)}</span><b>${kg(t[0])} <small>kg · ${t[1]} cm</small></b><p>${e(t[3]||'Ukendt sted')} · ${dt(t[2])}${t[4]?' · '+e(t[4]):''}</p></div>
+    <ol>${l.slice(1).map((r,i)=>`<li><span class="r">${i+2}.</span><span class="k">${kg(r[0])} kg</span><span class="s">${e(r[3]||'Ukendt sted')}<small>${r[1]} cm · ${dt(r[2])}${r[4]?' · '+e(r[4]):''}</small></span><span class="bar"><i style="width:${r[0]/mx*100}%;background:${CL[a]||'#b7c4c8'}"></i></span></li>`).join('')}</ol>
+    ${l.length<10?`<p class="m" style="padding:0 18px 14px;color:var(--mute);font-size:13px;margin:0">Kun ${l.length} vejede fangster af ${e(a.toLowerCase())} er delt offentligt.</p>`:''}`;
+    const d=D[a];
+    const off=O.filter(o=>o[0]===(ALIAS[a]||a));
+    const offH=off.length?`<div class="rekbox"><span>Officiel dansk rekord</span><br>${off.map(o=>`<b>${kg(o[2])} kg</b> ${e(o[1].toLowerCase())} · ${e(o[4])}, ${o[5]}`).join('<br>')}</div>`:'';
+    g('dtu').innerHTML=offH+(d?`<h3>Det siger DTU's data om ${e(a.toLowerCase())}</h3>
+      <p class="st">${e(d.status)}</p>${d.regler?`<p class="rg">${e(d.regler)}</p>`:''}
+      ${d.fakta.length?`<div class="facts">${d.fakta.map(([b,t])=>`<div><b>${e(b)}</b><span>${e(t)}</span></div>`).join('')}</div>`:''}
+      ${d.metode?`<h3>Fangstmetode (35.826 havørreder)</h3><div class="meth">${d.metode.map(([k,v])=>`<div class="row"><span>${k}</span><span class="b"><i style="width:${v}%;background:var(--acc)"></i></span><span>${v} %</span></div>`).join('')}</div>`:''}
+      ${d.ture?`<p class="tu">Indrapporteret i Fangstjournalen: ${e(d.ture)}.</p>`:''}
+      ${d.kilder.length?`<p class="src">Kilde: ${d.kilder.map(k=>`<a href="${SRC[k][1]}">${e(SRC[k][0])}</a>`).join(' · ')}. Regler kan have ændret sig siden. Tjek de gældende regler hos Fiskeristyrelsen.</p>`:''}`
+      :`<h3>Det siger DTU's data</h3><p class="st">DTU's udgivelser har ingen tal for ${e(a.toLowerCase())}.</p>`);
+  };
+  g('rtabs').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;cur=b.dataset.a;tabs();show()};
+  tabs();show();
+  const rows=()=>{const q=(g('offq').value||'').trim().toLowerCase();
+    g('offb').innerHTML=O.filter(o=>!q||o[0].toLowerCase().includes(q)).map(o=>`<tr><td>${e(o[0])}</td><td><small>${e(o[1])}</small></td><td class="k">${kg(o[2])} kg</td><td>${e(o[4])}</td><td>${o[5]}</td></tr>`).join('')||'<tr><td colspan="5">Ingen arter matcher søgningen.</td></tr>'};
+  g('offq').oninput=rows;rows();
+}).catch(()=>{g('rekorder').hidden=true});
+}
+
+{
+const views=[...document.querySelectorAll('[data-view]')],links=[...document.querySelectorAll('.nav a')];
+const go=()=>{let v=(location.hash||'#nu').slice(1);if(v==='officielle')v='rekorder';if(!links.some(a=>a.dataset.v===v))v='nu';
+  views.forEach(el=>el.hidden=el.dataset.view!==v);links.forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  window.scrollTo(0,0)};
+addEventListener('hashchange',go);go();
+}
+
+{
+const MF=['januar','februar','marts','april','maj','juni','juli','august','september','oktober','november','december'];
+const MS=['jan','feb','mar','apr','maj','jun','jul','aug','sep','okt','nov','dec'];
+const CL={'Havørred':'#e6f5c8','Gedde':'#7fd1a8','Laks':'#ff9a7a','Hornfisk':'#7cc6f0','Regnbueørred':'#f5c26b','Makrel':'#9fa8ff','Torsk':'#d6a8f0','Aborre':'#ffd84d','Skrubbe':'#c9b89a'};
+const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const g=id=>document.getElementById(id);
+const now=new Date(), M=now.getMonth();
+const REG=[
+ ['dk','Hele Danmark',56.0,10.4,r=>true],
+ ['nj','Nordjylland',57.05,9.92,r=>r[0]>=566&&r[1]<110],
+ ['mj','Midtjylland',56.15,10.2,r=>r[0]>=560&&r[0]<566&&r[1]<110],
+ ['sj','Syd- og Sønderjylland',55.4,9.2,r=>r[0]<560&&r[1]<97],
+ ['fy','Fyn og øerne',55.35,10.4,r=>r[0]<558&&r[1]>=97&&r[1]<110],
+ ['sl','Sjælland, Lolland og Falster',55.6,11.8,r=>r[1]>=110&&r[1]<130],
+ ['bh','Bornholm',55.12,14.9,r=>r[1]>=145]];
+// --- sol og måne (NOAA-tilnærmelse) ---
+function sun(d,lat,lon){
+  const rad=Math.PI/180,start=Date.UTC(d.getFullYear(),0,0),doy=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-start)/864e5);
+  const gm=2*Math.PI/365*(doy-1);
+  const eq=229.18*(0.000075+0.001868*Math.cos(gm)-0.032077*Math.sin(gm)-0.014615*Math.cos(2*gm)-0.040849*Math.sin(2*gm));
+  const de=0.006918-0.399912*Math.cos(gm)+0.070257*Math.sin(gm)-0.006758*Math.cos(2*gm)+0.000907*Math.sin(2*gm)-0.002697*Math.cos(3*gm)+0.00148*Math.sin(3*gm);
+  const ha=Math.acos(Math.cos(90.833*rad)/(Math.cos(lat*rad)*Math.cos(de))-Math.tan(lat*rad)*Math.tan(de))/rad;
+  const mid=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate());
+  const f=m=>new Date(mid+m*6e4).toLocaleTimeString('da-DK',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Copenhagen'});
+  const up=720-4*(lon+ha)-eq,dn=720-4*(lon-ha)-eq,len=dn-up;
+  return {up:f(up),dn:f(dn),len:`${Math.floor(len/60)} t ${Math.round(len%60)} min`};
+}
+function moon(d){
+  const age=(((d.getTime()/864e5+2440587.5-2451550.1)/29.530588853)%1+1)%1;
+  const names=['Nymåne','Tiltagende segl','Første kvarter','Tiltagende måne','Fuldmåne','Aftagende måne','Sidste kvarter','Aftagende segl'];
+  return {n:names[Math.round(age*8)%8],p:Math.round((1-Math.cos(2*Math.PI*age))/2*100)};
+}
+// --- fredet i dag ---
+const md=d=>(d.getMonth()+1)*100+d.getDate();
+const inP=(t,[a,b])=>{const A=+a.replace('-',''),B=+b.replace('-','');return A<=B?t>=A&&t<=B:t>=A||t<=B};
+window.__inP=inP;
+let F=null,REGL=[];
+function wx(lat,lon,name){
+  const yr=`https://www.yr.no/da/v%C3%A6rvarsel/daglig-tabell/${lat},${lon}`;
+  const link=`<a href="${yr}">Se udsigten for ${e(name)} hos yr.no</a> · <a href="https://www.dmi.dk/">DMI</a>`;
+  g('nuwx').innerHTML='Henter vejret …';
+  const ctl=new AbortController();setTimeout(()=>ctl.abort(),6000);
+  fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,wind_speed_10m,wind_direction_10m,weather_code&wind_speed_unit=ms&timezone=Europe%2FCopenhagen`,{signal:ctl.signal})
+   .then(r=>r.json()).then(j=>{const c=j.current;const dirs=['N','NØ','Ø','SØ','S','SV','V','NV'];const dir=dirs[Math.round(c.wind_direction_10m/45)%8];
+     g('nuwx').innerHTML=`<div class="sky"><div><span>Temperatur</span><b>${Math.round(c.temperature_2m)} °C</b></div><div><span>Vind</span><b>${Math.round(c.wind_speed_10m)} m/s ${dir}</b></div></div><p style="margin:10px 0 0;font-size:14px">${link}</p>`})
+   .catch(()=>{g('nuwx').innerHTML=`<p style="margin:0">Live-vejret kan ikke vises her. ${link}</p>`});
+}
+function render(){
+  const k=g('nureg').value,R=REG.find(x=>x[0]===k);
+  const win=[(M+11)%12,M,(M+1)%12];
+  const rows=F.r.filter(r=>win.includes(r[3]-1)&&R[4](r));
+  const sp={};rows.forEach(r=>{const a=F.s[r[4]];(sp[a]=sp[a]||{n:0,p:{},b:{}}).n++;if(r[6]>=0)sp[a].p[F.p[r[6]]]=(sp[a].p[F.p[r[6]]]||0)+1;if(r[5]>=0)sp[a].b[F.b[r[5]]]=(sp[a].b[F.b[r[5]]]||0)+1});
+  const top=(o,n)=>Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,n).map(x=>x[0]);
+  const L=Object.entries(sp).sort((a,b)=>b[1].n-a[1].n).slice(0,5);
+  g('nuh').textContent=L.length?`${MF[M][0].toUpperCase()+MF[M].slice(1)}: tid til ${L[0][0].toLowerCase()}`:`${MF[M][0].toUpperCase()+MF[M].slice(1)} er stille tid`;
+  g('nus').textContent=`Ud fra ${rows.length} offentligt delte fangster fra ${MS[win[0]]}–${MS[win[2]]} i alle årene${k==='dk'?' i hele Danmark':' i '+R[1]}.`;
+  g('nuspt').textContent=`Mest fangede arter, ${MS[win[0]]}–${MS[win[2]]}`;
+  g('nusp').innerHTML=L.length?L.map(([a,o],i)=>`<div class="sprow"><b>${i+1}</b><span class="n">${e(a)} <span style="font-weight:400;color:#bcd3d3;font-size:14px">· ${o.n} fangster</span></span><span class="d">${top(o.p,3).map(e).join(', ')||'Ukendte steder'}${top(o.b,1).length?' · bedste agn: '+e(top(o.b,1)[0].toLowerCase()):''}</span></div>`).join(''):'<p style="margin:0;color:#bcd3d3">Ingen delte fangster i området på denne tid af året. Prøv et andet område.</p>';
+  const s=sun(now,R[2],R[3]),m=moon(now);
+  g('nusky').innerHTML=`<div><span>Solopgang</span><b>${s.up}</b></div><div><span>Solnedgang</span><b>${s.dn}</b></div><div><span>Dagens længde</span><b style="font-size:18px">${s.len}</b></div><div><span>Månen</span><b style="font-size:18px">${m.n}, ${m.p} % lys</b></div>`;
+  wx(R[2],R[3],R[1]);
+}
+g('nureg').innerHTML=REG.map(r=>`<option value="${r[0]}">${r[1]}</option>`).join('');
+g('nureg').onchange=render;
+Promise.all([fetch('fangster.json').then(r=>r.json()),fetch('regler.json').then(r=>r.json()),fetch('tips.json').then(r=>r.json())]).then(([f,rg,tp])=>{
+  F=f;REGL=rg;render();
+  const t=md(now),fr=[];rg.forEach(x=>x.r.forEach(r=>{if(r.f.some(p=>inP(t,p)))fr.push(`${x.a} (${r.o.toLowerCase()})`)}));
+  g('nufred').innerHTML=fr.length?fr.map(x=>`<span>${e(x)}</span>`).join('')+`<em style="width:100%;margin-top:6px"><a href="#regler" style="color:var(--lime)">Se alle regler</a></em>`:'<em>Ingen af de almindelige arter er fredet i dag.</em>';
+  const near=x=>[(M+11)%12,M,(M+1)%12].includes(x.m-1);
+  g('tips').innerHTML=tp.sort((a,b)=>near(b)-near(a)).map(x=>`<div class="tip${near(x)?' now':''}"><div class="h"><i style="background:${CL[x.a]||'#b7c4c8'}"></i>${e(x.a)}<span>${e(x.s)} · ${MS[x.m-1]}</span></div><p>${e(x.t)}</p></div>`).join('');
+  // regelkalender
+  g('mlab').innerHTML=MS.map(m=>`<span>${m}</span>`).join('');
+  const pct=s=>{const [mm,dd]=s.split('-').map(Number);return ((mm-1)+(dd-1)/31)/12*100};
+  const today=((now.getMonth())+(now.getDate()-1)/31)/12*100;
+  g('cal').innerHTML=rg.map(x=>x.r.map(r=>{
+    const segs=r.f.flatMap(([a,b])=>{const A=pct(a),B=pct(b)+100/12/31;return A<=B?[[A,B]]:[[A,100],[0,B]]});
+    const on=r.f.some(p=>inP(t,p));
+    return `<div class="crow"><span class="t"><b>${e(x.a)}${on?'<span class="badge">Fredet i dag</span>':''}</b><small>${e(r.o)}</small></span><span class="bar12">${segs.map(([a,b])=>`<i style="left:${a}%;width:${b-a}%"></i>`).join('')}<u style="left:${today}%"></u></span><span class="mm">${r.m?e(r.m):'–'}</span>${r.n?`<span class="note">${e(r.n)}</span>`:''}</div>`}).join('')).join('');
+}).catch(err=>{g('nusp').textContent='Kunne ikke indlæse data.'});
+// --- logbog: privat i Claude (db) eller lokalt i browseren ---
+let db=null,uid=null,items=[];
+const KEY='fangstkort-logbog';
+const loadLocal=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(x){return []}};
+const saveLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify(items))}catch(x){}};
+function lrender(){
+  const list=[...items].sort((a,b)=>(b.d||'').localeCompare(a.d||''));
+  const kg=list.reduce((s,x)=>s+(+x.w||0),0),big=list.reduce((m,x)=>(+x.w||0)>(+m.w||0)?x:m,{});
+  g('lsum').innerHTML=`<div><b>${list.length}</b><span>fangster</span></div><div><b>${new Set(list.map(x=>(x.a||'').toLowerCase())).size}</b><span>arter</span></div><div><b>${big.w?String(big.w).replace('.',','):'–'}</b><span>${big.w?'kg, største ('+e(big.a)+')':'kg, største fangst'}</span></div>`;
+  g('llist').innerHTML=list.length?list.map(x=>`<div class="lent"><span><b>${e(x.a)}</b> ${x.l?e(x.l)+' cm':''}${x.l&&x.w?' · ':''}${x.w?String(e(x.w)).replace('.',',')+' kg':''}${x.r?' · genudsat':''}<br><small>${e(x.d)}${x.s?' · '+e(x.s):''}${x.g?' · '+e(x.g):''}</small></span><button type="button" data-id="${e(x.id)}" aria-label="Slet fangst">Slet</button>${x.n?`<p>${e(x.n)}</p>`:''}</div>`).join(''):'<p style="color:var(--mute)">Ingen fangster endnu. Den første ligger lige rundt om hjørnet.</p>';
+}
+g('ld').value=new Date(now.getTime()-now.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+g('artl').innerHTML=['Havørred','Gedde','Laks','Aborre','Regnbueørred','Hornfisk','Makrel','Torsk','Bækørred','Søørred','Sandart','Skrubbe','Rødspætte','Sild'].map(a=>`<option value="${a}">`).join('');
+g('lf').onsubmit=async ev=>{ev.preventDefault();
+  const x={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),d:g('ld').value,a:g('la').value.trim(),l:g('ll').value,w:g('lw').value,s:g('ls').value.trim(),g:g('lg').value.trim(),n:g('ln').value.trim(),r:g('lr').checked};
+  if(!x.a)return;items.push(x);lrender();
+  if(db&&uid){try{await db.doc(`data/users/${uid}/log/${x.id}`).set(x)}catch(er){saveLocal()}}else saveLocal();
+  ['la','ll','lw','ln'].forEach(i=>g(i).value='');g('lr').checked=false;g('la').focus();};
+g('llist').onclick=async ev=>{const b=ev.target.closest('button[data-id]');if(!b)return;const id=b.dataset.id;items=items.filter(x=>x.id!==id);lrender();
+  if(db&&uid){try{await db.doc(`data/users/${uid}/log/${id}`).delete()}catch(er){}}else saveLocal();};
+g('lcopy').onclick=()=>{const txt=[...items].sort((a,b)=>(a.d||'').localeCompare(b.d||'')).map(x=>[x.d,x.a,x.l&&x.l+' cm',x.w&&x.w+' kg',x.s,x.g,x.r&&'genudsat',x.n].filter(Boolean).join(' · ')).join('\n');
+  navigator.clipboard?.writeText(txt).then(()=>{g('lcopy').textContent='Kopieret'},()=>{g('lcopy').textContent='Kunne ikke kopiere'});setTimeout(()=>g('lcopy').textContent='Kopiér logbogen',2000)};
+items=loadLocal();lrender();
+g('lst').textContent='Gemmes i denne browser på denne enhed.';
+(async()=>{try{
+  if(!window.claude||!window.claude.use)return;
+  const [d,u]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);
+  if(!d||!u)return; const id=await u.id(); if(!id)return;
+  db=d;uid=id;
+  const local=loadLocal();
+  const snap=await db.collection(`data/users/${uid}/log`).get();
+  const remote=snap.docs.map(x=>x.data());
+  // flyt evt. lokale fangster op i den private logbog
+  for(const x of local){if(!remote.some(r=>r.id===x.id)){try{await db.doc(`data/users/${uid}/log/${x.id}`).set(x);remote.push(x)}catch(er){}}}
+  if(local.length){try{localStorage.removeItem(KEY)}catch(er){}}
+  items=remote;lrender();
+  g('lst').textContent='Gemmes privat til din Claude-konto, så du kan se den på alle dine enheder.';
+}catch(er){}})();
+}
+</script>
+</body>
+</html>

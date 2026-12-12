@@ -1,0 +1,31 @@
+[
+{"a":"Havørred","r":[
+ {"o":"Ferskvand","f":[["11-16","02-29"]],"m":"40 cm"},
+ {"o":"Saltvand, farvede fisk","f":[["11-16","01-15"]],"m":"40 cm","n":"Kun helt blanke fisk med løse skæl må tages med hjem i perioden."},
+ {"o":"Vadehavet og Bornholm, farvede fisk","f":[["09-15","02-29"]],"m":"40 cm"},
+ {"o":"Ringkøbing, Nissum og Stadil Fjord samt Von Å","f":[["01-01","12-31"]],"n":"Totalfredet hele året."}]},
+{"a":"Laks","r":[
+ {"o":"Ferskvand","f":[["11-16","02-29"]],"m":"40 cm"},
+ {"o":"Saltvand, farvede fisk","f":[["11-16","01-15"]],"m":"60 cm"},
+ {"o":"Vadehavet","f":[["09-15","02-29"]],"m":"60 cm"}]},
+{"a":"Søørred","r":[{"o":"Ferskvand","f":[["11-16","02-29"]],"m":"40 cm"}]},
+{"a":"Bækørred","r":[{"o":"Ferskvand","f":[["11-16","02-29"]],"m":"30 cm"}]},
+{"a":"Gedde","r":[
+ {"o":"Ferskvand","f":[["03-15","04-30"]],"m":"60 cm"},
+ {"o":"Saltvand","f":[["04-01","05-15"]],"m":"60 cm"}]},
+{"a":"Sandart","r":[{"o":"Ferskvand","f":[["05-01","05-31"]],"m":"50 cm"}]},
+{"a":"Stalling","r":[{"o":"Ferskvand","f":[["03-15","05-15"]],"m":"33 cm"}]},
+{"a":"Helt","r":[{"o":"Fersk- og saltvand","f":[["11-01","01-31"]],"m":"36 cm"}]},
+{"a":"Aborre","r":[
+ {"o":"Generelt","f":[],"m":"20 cm"},
+ {"o":"Udvalgte vande ved Sydsjælland, Møn, Lolland og Falster","f":[["03-01","04-30"]],"m":"24–30 cm","n":"Må ikke tages med hjem i perioden. Kun fisk mellem 24 og 30 cm må hjemtages."}]},
+{"a":"Havbars","r":[
+ {"o":"Nordsøen syd for Hanstholm","f":[],"m":"42 cm","n":"Kun catch and release hele året."},
+ {"o":"Øvrige farvande","f":[["02-01","03-31"]],"m":"42 cm","n":"Højst 3 om dagen i januar og fra 1. april til 31. december. Ingen må tages med hjem i februar og marts."}]},
+{"a":"Torsk","r":[{"o":"Nordsøen / Kattegat-Skagerrak / Bælterne-Østersøen","f":[],"m":"35 / 30 / 35 cm","n":"Særlige begrænsninger i den vestlige Østersø i 2026. Tjek Miljøstyrelsen, før du fisker der."}]},
+{"a":"Makrel","r":[{"o":"Nordsøen / Kattegat-Skagerrak","f":[],"m":"30 / 20 cm"}]},
+{"a":"Mørksej","r":[{"o":"Nordsøen / Kattegat-Skagerrak","f":[],"m":"35 / 30 cm"}]},
+{"a":"Rødspætte","r":[{"o":"Nordsøen og Kattegat-Skagerrak / Bælterne-Østersøen","f":[],"m":"27 / 25 cm"}]},
+{"a":"Pighvarre","r":[{"o":"Bælterne og Østersøen","f":[],"m":"30 cm"}]},
+{"a":"Ål","r":[{"o":"Saltvand","f":[["01-01","12-31"]],"n":"Rekreativt fiskeri efter ål er forbudt i hele 2026, 2027 og 2028."}]}
+]
