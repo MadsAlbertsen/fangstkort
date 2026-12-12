@@ -14,6 +14,7 @@ Data opdateres automatisk (se "Automatisk opdatering"). Mangler: test i en rigti
 - Hver nat 04:17 UTC: `--mode=incremental` henter nyeste sider, indtil 5 kendte fangster i træk genkendes (top af `data/raw.json`). Ca. 1–2 min.
 - Den 1. i måneden 02:17 UTC: `--mode=full` henter alle (ca. 33 min for ~2.000 fangster, målt 12. dec. 2026) og erstatter `data/raw.json`. Nægter at gemme, hvis der kommer under 90 % af før.
 - `data/status.json` (`hentet`, `fangster`) skrives ved fuld hentning og ved nye fangster. Vises på Seneste-fanen og holder repoet aktivt (GitHub slår cron fra efter 60 dage uden aktivitet).
+- Workflowet committer selv til `main`: kør `git pull` før lokale ændringer.
 - Fejler en kørsel (fx fordi DTU ændrer siden), mailer GitHub ejeren, og siden viser bare de sidste data.
 - `build.py` er verificeret 12. dec. 2026 mod de håndbyggede filer: `fangster.json` og `seneste.json` byte for byte identiske. `rekorder.json`: alle top 10-lister identiske, bortset fra at Laks nu har 10 (den gamle havde 9 pga. USA-laksen fjernet efter top 10). Antal vejede afviger lidt (havørred 526 mod 522, gedde 125 mod 122): den gamle var delvist håndsorteret.
 - `data/rettelser.json`: udenlandske stednavne (til rekorder), pæne visningsnavne for steder og agnrettelser. Tilføj nye udenlandske steder her, når de dukker op i rekordlisten.
