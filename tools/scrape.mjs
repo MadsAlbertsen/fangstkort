@@ -91,7 +91,11 @@ for (; p < MAX_PAGES; p++) {
 }
 await browser.close();
 
-if (!got.length || got.some(r => !r.dato || !r.art)) throw new Error('Siden gav ingen eller ufuldstændige fangster – er Fangstjournalen ændret?');
+// Fangster uden dato eller art: vis eksempler, og stop kun hvis det er mange (så er siden nok ændret)
+const bad = got.map((r, i) => [i, r]).filter(([, r]) => !r.dato || !r.art);
+if (bad.length) console.log(`${bad.length} fangster mangler dato eller art, fx:`, JSON.stringify(bad.slice(0, 5)));
+if (OUT !== RAW) fs.writeFileSync(OUT, '[\n' + got.map(r => JSON.stringify(r)).join(',\n') + '\n]\n');
+if (!got.length || bad.length > 0.02 * got.length) throw new Error('Siden gav ingen eller for mange ufuldstændige fangster – er Fangstjournalen ændret?');
 
 let result;
 if (OUT !== RAW) result = got;                                     // pilot
