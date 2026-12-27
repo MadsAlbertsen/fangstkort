@@ -6,7 +6,7 @@ En statisk lystfiskerside (HTML + JSON, ingen build), lavet til Peter. Siden kø
 ## Status og næste skridt
 
 På GitHub Pages siden 12. dec. 2026: repo `MadsAlbertsen/fangstkort`, branch `main`, rod. Siden: https://madsalbertsen.github.io/fangstkort/ . `_arkiv/` er i `.gitignore`.
-Data opdateres automatisk (se "Automatisk opdatering"). Vejret (Open-Meteo) på Nu-fanen er testet 12. dec. 2026 på den rigtige side i headless Chromium (mobilbredde): virker, også ved skift af område, og ingen JS-fejl på nogen fane.
+**Stoppet 27. dec. 2026 efter brugerens ønske:** workflowet "Opdatér fangster" er slået fra (`gh workflow disable`, filen ligger der stadig; slå til igen med `gh workflow enable`), og en lime boks øverst på alle faner siger, at siden ikke opdateres længere og ligger der som et eksperiment. Data er fra december 2026 (seneste fangst 9. nov. 2026). Vejret (Open-Meteo) på Nu-fanen er testet 12. dec. 2026 på den rigtige side i headless Chromium (mobilbredde): virker, også ved skift af område, og ingen JS-fejl på nogen fane.
 
 ## Automatisk opdatering
 
