@@ -310,34 +310,6 @@ h1,h2{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;margin:0}
 </style>
 
 
-<style>
-.fbx{border-top:1px solid var(--line);margin-top:8px;padding-top:26px;padding-bottom:34px}
-.fbx h2{font-size:clamp(22px,3vw,30px);margin-bottom:6px}
-.fbx .lead{color:var(--mute);margin:0 0 12px;max-width:72ch}
-.fbx form{display:grid;gap:10px;max-width:720px}
-.fbx textarea{font:16px/1.5 Inter,sans-serif;min-height:110px;resize:vertical;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 12px}
-.fbx .row2{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
-.fbx button{font:600 15px Inter,sans-serif;min-height:44px;border-radius:999px;border:0;background:var(--sea);color:#f2f7f5;padding:0 20px;cursor:pointer}
-.fbx button:disabled{opacity:.5;cursor:default}
-.fbx .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.fbx small{color:var(--mute);font-size:13px}.fbx small a{color:inherit}
-.fbx textarea:focus-visible,.fbx button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
-</style>
-<section class="wrap fbx" aria-labelledby="fbh"><h2 id="fbh">Forslag til siden</h2>
-<p class="lead">Mangler du noget, eller er der noget, der kan gøres bedre? Skriv det her. Vi samler forslagene og bygger de gode ind.</p>
-<form id="fbf"><label class="sr" for="fbt">Dit forslag</label>
-<textarea id="fbt" maxlength="2000" placeholder="Fx: Vis vandtemperatur på Nu-fanen …"></textarea>
-<div class="row2"><button type="submit" id="fbb" disabled>Send forslag</button>
-<small>Åbner GitHub, hvor du sender forslaget. Det kræver en gratis GitHub-konto, og forslaget bliver offentligt. <a href="https://github.com/MadsAlbertsen/fangstkort/issues?q=label%3Aforslag" target="_blank" rel="noopener">Se andres forslag</a></small></div>
-</form></section>
-<script>
-{const t=document.getElementById('fbt'),b=document.getElementById('fbb');
-t.oninput=()=>{b.disabled=!t.value.trim()};
-document.getElementById('fbf').onsubmit=ev=>{ev.preventDefault();const v=t.value.trim();if(!v)return;
-  const fane=(location.hash||'#nu').slice(1);
-  const u='https://github.com/MadsAlbertsen/fangstkort/issues/new?'+new URLSearchParams({template:'forslag.yml',title:'Forslag: '+v.replace(/\s+/g,' ').slice(0,60),forslag:v,fane});
-  window.open(u,'_blank','noopener')}}
-</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script>
 {
